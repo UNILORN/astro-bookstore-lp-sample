@@ -1,46 +1,169 @@
-# Astro Starter Kit: Basics
+# 📚 Receptive Ring - 革新的な書店ウェブサイト
 
-```sh
-npm create astro@latest -- --template basics
-```
+> 本との出会いを、ここに。
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**Receptive Ring**は、Astro + TailwindCSSで構築された現代的な書店ウェブサイトです。美しいUIデザインと優れたユーザーエクスペリエンスを提供し、読書愛好家のための特別な空間を創造します。
 
-## 🚀 Project Structure
+## ✨ 特徴
 
-Inside of your Astro project, you'll see the following folders and files:
+- 🎨 **革新的なデザイン** - ガラスモーフィズムとグラデーションを活用した洗練されたUI
+- 🌊 **スムーズなアニメーション** - ユーザーエンゲージメントを向上させる流れるようなアニメーション
+- 📱 **完全レスポンシブ** - あらゆるデバイスで最適な表示を実現
+- ⚡ **高速パフォーマンス** - Astroの静的サイト生成による高速ローディング
+- 🎯 **アクセシブル** - WCAG準拠のアクセシビリティ対応
+- 🌐 **日本語最適化** - 美しい日本語タイポグラフィとレイアウト
+
+## 🛠 技術スタック
+
+- **フレームワーク**: [Astro 5.x](https://astro.build/)
+- **スタイリング**: [TailwindCSS 3.x](https://tailwindcss.com/)
+- **フォント**: Noto Sans JP / Noto Serif JP
+- **パッケージマネージャー**: pnpm
+
+## 🚀 プロジェクト構成
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+receptive-ring/
+├── public/                 # 静的ファイル
+│   ├── favicon.svg
+│   └── images/            # 画像ファイル
+├── src/
+│   ├── components/        # UIコンポーネント
+│   │   ├── Header.astro   # ヘッダー（ナビゲーション）
+│   │   ├── Hero.astro     # ヒーローセクション
+│   │   ├── FeaturedBooks.astro # 注目の書籍
+│   │   ├── StoreInfo.astro # 店舗情報
+│   │   └── Footer.astro   # フッター
+│   ├── layouts/
+│   │   └── Layout.astro   # ベースレイアウト
+│   ├── pages/
+│   │   └── index.astro    # メインページ
+│   ├── styles/
+│   │   └── global.css     # グローバルスタイル
+├── tailwind.config.mjs    # TailwindCSS設定
+└── astro.config.mjs       # Astro設定
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## 🎨 デザインシステム
 
-## 🧞 Commands
+### カラーパレット
+- **Deep Navy** (`#1B2951`) - メインカラー、テキスト
+- **Book Brown** (`#8B4513`) - アクセントカラー
+- **Warm Cream** (`#FDF6E3`) - 背景色
+- **Gold Accent** (`#D4AF37`) - 強調色
+- **Sage Green** (`#9CAF88`) - 補助色
 
-All commands are run from the root of the project, from a terminal:
+### コンポーネント
+- `.btn-primary` - メインボタン
+- `.btn-secondary` - セカンダリボタン
+- `.glass-morphism` - ガラス効果
+- `.gradient-text` - グラデーションテキスト
+- `.card-hover` - ホバーエフェクトカード
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## 🧞 開発コマンド
 
-## 👀 Want to learn more?
+すべてのコマンドはプロジェクトルートから実行してください：
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| コマンド | アクション |
+| :--- | :--- |
+| `pnpm install` | 依存関係をインストール |
+| `pnpm run dev` | 開発サーバーを起動 (`localhost:4321`) |
+| `pnpm run build` | 本番用ビルド (`./dist/`) |
+| `pnpm run preview` | ビルド結果をプレビュー |
+| `pnpm run astro ...` | Astro CLIコマンド実行 |
+
+## 🚀 開発環境のセットアップ
+
+1. **リポジトリのクローン**
+```bash
+git clone <repository-url>
+cd receptive-ring
+```
+
+2. **依存関係のインストール**
+```bash
+pnpm install
+```
+
+3. **開発サーバーの起動**
+```bash
+pnpm run dev
+```
+
+4. ブラウザで `http://localhost:4321` を開く
+
+## 📦 本番デプロイ
+
+1. **ビルド**
+```bash
+pnpm run build
+```
+
+2. **プレビュー**
+```bash
+pnpm run preview
+```
+
+3. `dist/` フォルダを任意のホスティングサービスにデプロイ
+
+## 🌟 主要コンポーネント
+
+### Header
+- 固定ヘッダーでガラスモーフィズム効果
+- レスポンシブナビゲーション
+- アニメーション付きロゴ
+
+### Hero
+- フルスクリーンヒーローセクション
+- 段階的アニメーション
+- 統計情報とCTAボタン
+
+### Featured Books
+- 書籍カードのグリッドレイアウト
+- ホバーエフェクトとインタラクション
+- 評価システム
+
+### Store Info
+- 店舗情報の視覚的表示
+- アクセス情報
+- 地図とイメージプレースホルダー
+
+### Footer
+- 包括的なサイトマップ
+- ソーシャルリンク
+- ニュースレター登録
+
+## 🎯 今後の機能拡張予定
+
+- [ ] 書籍検索機能
+- [ ] ユーザー認証システム
+- [ ] ショッピングカート
+- [ ] レビューシステム
+- [ ] 多言語対応
+- [ ] ダークモード対応
+
+## 📄 ライセンス
+
+このプロジェクトはMITライセンスの下で公開されています。
+
+## 🤝 コントリビューション
+
+プロジェクトの改善にご協力いただける場合は、以下の手順でお願いします：
+
+1. フォークする
+2. 機能ブランチを作成 (`git checkout -b feature/amazing-feature`)
+3. 変更をコミット (`git commit -m 'Add some amazing feature'`)
+4. ブランチにプッシュ (`git push origin feature/amazing-feature`)
+5. プルリクエストを開く
+
+## 📞 サポート
+
+質問や問題がありましたら、以下の方法でお気軽にお問い合わせください：
+
+- 📧 Email: info@receptive-ring.com
+- 🐦 Twitter: [@receptive_ring](https://twitter.com/receptive_ring)
+- 💬 Discord: [サーバーに参加](https://discord.gg/receptive-ring)
+
+---
+
+**Receptive Ring** - あなたの次の一冊との出会いを、ここに。
