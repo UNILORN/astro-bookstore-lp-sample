@@ -1,0 +1,162 @@
+---
+const books = [
+  {
+    title: 'Astroで始めるWeb制作',
+    author: '宇宙飛行士',
+    price: '¥2,800',
+    rating: 4.8,
+    category: 'プログラミング',
+    description: '最新のAstroフレームワークを使った効率的なWeb制作手法を学べます。',
+    badge: 'ベストセラー'
+  },
+  {
+    title: 'Tailwind CSSデザインの極意',
+    author: '風の職人',
+    price: '¥3,200',
+    rating: 4.9,
+    category: 'デザイン',
+    description: 'ユーティリティファーストのCSSフレームワークで美しいデザインを実現。',
+    badge: '編集部おすすめ'
+  },
+  {
+    title: '銀河ヒッチハイク・ガイド',
+    author: 'ダグラス・アダムス',
+    price: '¥1,980',
+    rating: 4.7,
+    category: 'SF小説',
+    description: '宇宙を舞台にしたユーモラスなSF冒険小説の傑作。',
+    badge: '名作'
+  },
+  {
+    title: 'コンポーネント指向のUI設計',
+    author: '設計の匠',
+    price: '¥3,500',
+    rating: 4.6,
+    category: 'プログラミング',
+    description: '再利用可能で保守性の高いUIコンポーネントの設計手法。',
+    badge: '新刊'
+  },
+];
+---
+
+<section class="section-padding bg-white relative overflow-hidden">
+  <!-- 背景装飾 -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-sage-green/5 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-80 h-80 bg-book-brown/5 rounded-full blur-2xl"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    <!-- セクションヘッダー -->
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-gold-accent/10 text-gold-accent px-4 py-2 rounded-full text-sm font-medium mb-4">
+        ✨ 厳選コレクション
+      </div>
+      <h2 class="text-4xl md:text-5xl font-serif font-bold gradient-text mb-6">
+        注目の一冊
+      </h2>
+      <p class="text-xl text-deep-navy/70 max-w-2xl mx-auto">
+        専門スタッフが厳選した、今読むべき珠玉の作品たち
+      </p>
+    </div>
+
+    <!-- ブックグリッド -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+      {books.map((book, index) => (
+        <div class="group card-hover bg-white rounded-2xl shadow-lg border border-gray-100/50 overflow-hidden relative" 
+             style={`animation-delay: ${index * 0.1}s`}>
+          
+          <!-- バッジ -->
+          <div class="absolute top-4 left-4 z-20">
+            <span class={`px-3 py-1 rounded-full text-xs font-semibold shadow-lg ${
+              book.badge === 'ベストセラー' ? 'bg-gold-accent text-deep-navy' :
+              book.badge === '編集部おすすめ' ? 'bg-deep-navy text-white' :
+              book.badge === '名作' ? 'bg-book-brown text-white' :
+              'bg-sage-green text-white'
+            }`}>
+              {book.badge}
+            </span>
+          </div>
+
+          <!-- 書籍カバー（プレースホルダー） -->
+          <div class="relative h-80 bg-gradient-to-br from-warm-cream to-sage-green/20 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            
+            <!-- 書籍アイコン -->
+            <div class="relative z-10 text-6xl opacity-40">📚</div>
+            
+            <!-- ホバーオーバーレイ -->
+            <div class="absolute inset-0 bg-deep-navy/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="text-center text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <div class="text-sm mb-2">プレビュー</div>
+                <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 書籍情報 -->
+          <div class="p-6">
+            <!-- カテゴリー -->
+            <div class="text-xs text-sage-green font-semibold uppercase tracking-wide mb-2">
+              {book.category}
+            </div>
+            
+            <!-- タイトル -->
+            <h3 class="font-serif font-bold text-xl mb-2 text-deep-navy group-hover:text-book-brown transition-colors duration-300">
+              {book.title}
+            </h3>
+            
+            <!-- 著者 -->
+            <p class="text-deep-navy/70 mb-3 font-medium">
+              {book.author}
+            </p>
+            
+            <!-- 説明 -->
+            <p class="text-sm text-deep-navy/60 mb-4 leading-relaxed">
+              {book.description}
+            </p>
+            
+            <!-- 評価と価格 -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1">
+                <div class="flex text-gold-accent text-sm">
+                  {'★'.repeat(Math.floor(book.rating))}
+                  {book.rating % 1 !== 0 && '☆'}
+                </div>
+                <span class="text-sm text-deep-navy/70 ml-1">
+                  ({book.rating})
+                </span>
+              </div>
+              <div class="text-xl font-bold text-deep-navy">
+                {book.price}
+              </div>
+            </div>
+            
+            <!-- アクションボタン -->
+            <div class="flex gap-2">
+              <button class="flex-1 bg-deep-navy text-white py-2 px-4 rounded-lg font-medium hover:bg-deep-navy/90 transition-colors duration-300 text-sm">
+                カートに追加
+              </button>
+              <button class="p-2 border border-deep-navy/20 rounded-lg hover:bg-deep-navy/5 transition-colors duration-300">
+                <svg class="w-5 h-5 text-deep-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- もっと見るボタン -->
+    <div class="text-center mt-12">
+      <a href="/books" class="btn-secondary text-lg px-8 py-4 inline-flex items-center gap-3 group">
+        📖 すべての書籍を見る
+        <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

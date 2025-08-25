@@ -1,0 +1,77 @@
+---
+---
+<header class="fixed top-0 w-full z-50 glass-morphism animate-fade-in">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      <!-- ロゴエリア -->
+      <div class="flex items-center space-x-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-deep-navy to-book-brown rounded-xl flex items-center justify-center shadow-lg animate-float">
+          <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+          </svg>
+        </div>
+        <div class="text-2xl font-bold">
+          <a href="/" class="gradient-text font-serif tracking-tight hover:scale-105 transition-transform duration-300">
+            Receptive Ring
+          </a>
+          <p class="text-xs text-sage-green font-sans font-normal tracking-wide">本との出会いを、ここに</p>
+        </div>
+      </div>
+
+      <!-- デスクトップナビゲーション -->
+      <nav class="hidden md:flex items-center space-x-8">
+        <a href="/books" class="text-deep-navy hover:text-book-brown transition-colors duration-300 font-medium relative group">
+          書籍一覧
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold-accent group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="/about" class="text-deep-navy hover:text-book-brown transition-colors duration-300 font-medium relative group">
+          当店について
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold-accent group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="/contact" class="text-deep-navy hover:text-book-brown transition-colors duration-300 font-medium relative group">
+          お問い合わせ
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold-accent group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <button class="btn-primary text-sm">
+          📚 会員登録
+        </button>
+      </nav>
+
+      <!-- モバイルメニューボタン -->
+      <button class="md:hidden p-2 rounded-lg hover:bg-white/20 transition-colors duration-300" id="mobile-menu-button">
+        <svg class="w-6 h-6 text-deep-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- モバイルメニュー -->
+  <div class="md:hidden hidden bg-white/95 backdrop-blur-md border-t border-white/20" id="mobile-menu">
+    <div class="px-4 py-6 space-y-4">
+      <a href="/books" class="block text-deep-navy hover:text-book-brown transition-colors duration-300 font-medium py-2">
+        書籍一覧
+      </a>
+      <a href="/about" class="block text-deep-navy hover:text-book-brown transition-colors duration-300 font-medium py-2">
+        当店について
+      </a>
+      <a href="/contact" class="block text-deep-navy hover:text-book-brown transition-colors duration-300 font-medium py-2">
+        お問い合わせ
+      </a>
+      <button class="btn-primary w-full text-sm mt-4">
+        📚 会員登録
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuButton?.addEventListener('click', () => {
+      mobileMenu?.classList.toggle('hidden');
+    });
+  });
+</script>

@@ -1,0 +1,223 @@
+---
+const currentYear = new Date().getFullYear();
+
+const footerLinks = {
+  shop: [
+    { label: '書籍一覧', href: '/books' },
+    { label: 'おすすめ', href: '/featured' },
+    { label: '新刊情報', href: '/new-releases' },
+    { label: 'カテゴリー', href: '/categories' }
+  ],
+  service: [
+    { label: '会員登録', href: '/register' },
+    { label: 'マイページ', href: '/profile' },
+    { label: 'お気に入り', href: '/favorites' },
+    { label: '注文履歴', href: '/orders' }
+  ],
+  support: [
+    { label: 'よくある質問', href: '/faq' },
+    { label: 'お問い合わせ', href: '/contact' },
+    { label: '配送について', href: '/shipping' },
+    { label: '返品・交換', href: '/returns' }
+  ],
+  company: [
+    { label: '当店について', href: '/about' },
+    { label: '採用情報', href: '/careers' },
+    { label: 'プライバシーポリシー', href: '/privacy' },
+    { label: '利用規約', href: '/terms' }
+  ]
+};
+
+const socialLinks = [
+  { name: 'Twitter', icon: '🐦', href: '#' },
+  { name: 'Instagram', icon: '📸', href: '#' },
+  { name: 'Facebook', icon: '📘', href: '#' },
+  { name: 'YouTube', icon: '📺', href: '#' }
+];
+---
+
+<footer class="bg-deep-navy text-white relative overflow-hidden">
+  <!-- 背景装飾 -->
+  <div class="absolute inset-0">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-gold-accent/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-book-brown/10 rounded-full blur-2xl"></div>
+  </div>
+
+  <div class="relative z-10">
+    <!-- メインフッターコンテンツ -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+        
+        <!-- ブランドセクション -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center space-x-4 mb-6">
+            <div class="w-12 h-12 bg-gradient-to-br from-gold-accent to-book-brown rounded-xl flex items-center justify-center shadow-lg">
+              <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-2xl font-serif font-bold text-white">
+                Receptive Ring
+              </h3>
+              <p class="text-sage-green/80 text-sm">本との出会いを、ここに</p>
+            </div>
+          </div>
+          
+          <p class="text-white/70 leading-relaxed mb-6 max-w-md">
+            1947年創業の老舗書店として、知識と文化の架け橋となることを使命とし、
+            あなたの人生を豊かにする一冊との出会いをお手伝いいたします。
+          </p>
+          
+          <div class="space-y-3 text-white/70">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-sage-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span>東京都中央区銀座4-1-2</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-sage-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <span>03-1234-5678</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-sage-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>9:00 - 22:00（年中無休）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- リンクセクション -->
+        <div class="lg:col-span-3">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            
+            <!-- ショップリンク -->
+            <div>
+              <h4 class="text-lg font-semibold text-white mb-4">ショップ</h4>
+              <ul class="space-y-3">
+                {footerLinks.shop.map(link => (
+                  <li>
+                    <a href={link.href} class="text-white/70 hover:text-sage-green transition-colors duration-300">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- サービスリンク -->
+            <div>
+              <h4 class="text-lg font-semibold text-white mb-4">サービス</h4>
+              <ul class="space-y-3">
+                {footerLinks.service.map(link => (
+                  <li>
+                    <a href={link.href} class="text-white/70 hover:text-sage-green transition-colors duration-300">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- サポートリンク -->
+            <div>
+              <h4 class="text-lg font-semibold text-white mb-4">サポート</h4>
+              <ul class="space-y-3">
+                {footerLinks.support.map(link => (
+                  <li>
+                    <a href={link.href} class="text-white/70 hover:text-sage-green transition-colors duration-300">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- 会社情報リンク -->
+            <div>
+              <h4 class="text-lg font-semibold text-white mb-4">会社情報</h4>
+              <ul class="space-y-3">
+                {footerLinks.company.map(link => (
+                  <li>
+                    <a href={link.href} class="text-white/70 hover:text-sage-green transition-colors duration-300">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ニュースレター登録 -->
+      <div class="mt-12 pt-12 border-t border-white/10">
+        <div class="max-w-2xl mx-auto text-center">
+          <h4 class="text-xl font-serif font-bold text-white mb-4">
+            📚 新着情報をお届け
+          </h4>
+          <p class="text-white/70 mb-6">
+            新刊情報やおすすめ書籍、限定イベントの情報をいち早くお届けします
+          </p>
+          <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <input 
+              type="email" 
+              placeholder="メールアドレスを入力"
+              class="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-sage-green focus:border-transparent"
+            >
+            <button 
+              type="submit"
+              class="btn-secondary px-6 py-3 whitespace-nowrap"
+            >
+              登録する
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ボトムフッター -->
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          
+          <!-- コピーライト -->
+          <div class="text-white/70 text-sm">
+            &copy; {currentYear} Receptive Ring. All rights reserved.
+          </div>
+
+          <!-- ソーシャルリンク -->
+          <div class="flex items-center gap-4">
+            <span class="text-white/70 text-sm mr-2">フォローする:</span>
+            {socialLinks.map(social => (
+              <a 
+                href={social.href}
+                class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-sage-green/20 transition-colors duration-300 group"
+                aria-label={social.name}
+              >
+                <span class="text-lg group-hover:scale-110 transition-transform duration-300">
+                  {social.icon}
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <!-- 支払い方法 -->
+          <div class="flex items-center gap-2">
+            <span class="text-white/70 text-sm">お支払い:</span>
+            <div class="flex gap-2">
+              <div class="w-8 h-6 bg-white/10 rounded flex items-center justify-center text-xs">💳</div>
+              <div class="w-8 h-6 bg-white/10 rounded flex items-center justify-center text-xs">🏪</div>
+              <div class="w-8 h-6 bg-white/10 rounded flex items-center justify-center text-xs">📱</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
